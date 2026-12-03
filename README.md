@@ -36,6 +36,8 @@ Repositorio documental: no contiene código todavía. Sus documentos son propues
 
 ## Qué se quiere lograr en ORT
 
+![Arquitectura propuesta](./.img/DDD.jpeg)
+
 1. **Un sistema realista para ORT**: mesa de ayuda institucional alineada al lenguaje y los procesos de la organización (solicitudes de Sistemas, Bedelía, Laboratorio; acceso al aula virtual, inscripciones, equipamiento), sin cuentas pagas ni servicios de nube obligatorios.
 2. **Aprendizaje progresivo con trabajo acumulativo**: cada clase/etapa suma un incremento verificable sobre lo anterior; `bun test` y reglas de arquitectura en verde; commits pequeños; una etiqueta por clase; ADR por decisión; registro de **uso de IA** (sugerencias aceptadas/rechazadas, cada una verificada con evidencia).
 3. **Arquitectura defendible**: dependencias apuntando hacia el dominio; puertos y adaptadores intercambiables; raíz de composición única; comandos/consultas separados; sin reglas de negocio duplicadas en el cliente; infraestructura reemplazable (memoria → SQLite → Postgres; notificador; clasificador) probada con la **misma suite de contrato**.
