@@ -302,29 +302,32 @@ La cátedra mantiene además una rama de **solución de referencia** por hito (n
 4. Verificación: `bun test` y reglas de arquitectura en verde.
 5. Registro de una decisión (ADR de media página) y declaración del uso de IA.
 
-Convención de repositorio: una etiqueta por clase (`clase-01` ... `clase-13`) para poder comparar estados y volver atrás.
+Convención de repositorio: una etiqueta por clase del taller (`taller-01` ... `taller-16`; el front usa `pnt-01` ... `pnt-16`) para poder comparar estados y volver atrás.
 
 ### Clase a clase
 
-Las clases siguen la hoja de ruta de la formalización (16 clases de 4,5 horas cátedra). Las clases 14 y 15 son de reserva y la 16 es el examen.
+PR2 va siempre una clase adelante: la clase N del taller solo aplica conceptos que PR2 ya dio hasta la clase N-1. La clase 1 del taller trabaja con conocimientos previos. El detalle por clase, con lo que se posterga en cada una, está en `clase_hoja_de_ruta.md`.
 
-| Clase | Unidad | Foco | Hito del proyecto |
+| Clase taller | Aplica PR2 clase | Foco | Hito del proyecto |
 |---|---|---|---|
-| 1 | U1 | Adapter, Decorator, Facade | Notificador adaptado y decorado |
-| 2 | U2 | Strategy, Observer, antipatrones | Políticas intercambiables y refactor inicial |
-| 3 | U3 | Dominio, puertos y adaptadores | Núcleo extraído y modelo del dominio |
-| 4 | U3 | Sustituir infraestructura | Dos adaptadores equivalentes |
-| 5 | U4 | Casos de uso y regla de dependencias | Casos de uso y entrada HTTP |
-| 6 | U4 | Refactorización incremental del monolito | Módulos por contexto |
-| 7 | U4 | Evaluación y evolución | Servidor MCP y cambio a Postgres |
-| 8 | Taller | Crítica y refactorización | Devolución formativa |
-| 9 | U5 | Eventos, Pub/Sub, consumidores competidores | Contratos y broker simulado |
-| 10 | U5 | Reentrega, idempotencia y rechazo | Outbox y consumidor idempotente |
-| 11 | U6 | Circuit Breaker, Retry, Bulkhead | Resiliencia en notificador y clasificador |
-| 12 | U6 | Evaluación de diseños con IA | Revisión asistida y verificada |
-| 13 | U6 | Panorama de aplicaciones con IA | Clasificador con IA detrás de un puerto |
-| 14-15 | Reserva | Integración y práctica | Compensación, síntesis y preparación del examen |
-| 16 | Examen | Examen mixto individual | Sin IA externa |
+| 1 | (previo) | Base legacy y caracterización | Base funcionando y glosario inicial |
+| 2 | 1 (U1) | Adapter, Decorator, Facade | Notificador adaptado y decorado |
+| 3 | 2 (U2) | Strategy, Observer, antipatrones | Políticas intercambiables y refactor inicial |
+| 4 | 3 (U3) | Dominio, puertos y adaptadores | Núcleo extraído y modelo del dominio |
+| 5 | 4 (U3) | Sustituir infraestructura | Dos adaptadores equivalentes |
+| 6 | 5 (U4) | Casos de uso y regla de dependencias | Casos de uso y entrada HTTP |
+| 7 | 6 (U4) | Refactorización incremental del monolito | Módulos por contexto |
+| 8 | 7 (U4) | Evaluación y evolución | Reglas completas y servidor MCP (Postgres opcional) |
+| 9 | 8 (Taller) | Crítica y refactorización | Consolidación y devolución formativa |
+| 10 | 9 (U5) | Eventos, Pub/Sub, consumidores competidores | Contratos y broker simulado |
+| 11 | 10 (U5) | Reentrega, idempotencia y rechazo | Outbox, consumidor idempotente y SSE |
+| 12 | 11 (U6) | Circuit Breaker, Retry, Bulkhead | Resiliencia en el notificador |
+| 13 | 12 (U6) | Evaluación de diseños con IA | Revisión asistida y verificada |
+| 14 | 13 (U6) | Panorama de aplicaciones con IA | Clasificador con IA detrás de un puerto |
+| 15 | 14 (Reserva) | Integración | Compensación e integración con el front |
+| 16 | 15 (Reserva) | Síntesis | Entrega final y retrospectiva |
+
+Las secciones siguientes describen el contenido de cada clase de PR2. Con el desfase, el taller aplica cada sección en la clase siguiente.
 
 #### Clase 1. Integrar y extender (U1)
 
@@ -437,14 +440,17 @@ Examen mixto individual (opción múltiple y resolución aplicada). Sin asistenc
 
 ### Evidencias y evaluación
 
+Las clases indicadas son clases del taller (con el desfase de una clase respecto de PR2).
+
 | Evidencia | Se entrega en |
 |---|---|
 | Repositorio con commits pequeños y etiquetas | Toda la cursada |
-| Glosario y diagramas versionados | Clases 3, 6 y 9 |
-| ADR por decisión relevante, con alternativa descartada | Clases 2, 6, 7 y 12 |
-| Suites de contrato, de arquitectura y de MCP en verde | Clases 4, 5 y 7 |
-| Tabla error, decisión y efecto | Clase 11 |
-| Registro de uso de IA (aceptado y rechazado) | Clases 2, 8, 12 y 13 |
+| Glosario y diagramas versionados | Clases 1, 4, 7 y 10 |
+| ADR por decisión relevante, con alternativa descartada | Clases 3, 7, 8 y 13 |
+| Suites de contrato, de arquitectura y de MCP en verde | Clases 5, 6 y 8 |
+| Pruebas de eventos y deduplicación | Clases 10 y 11 |
+| Tabla error, decisión y efecto | Clase 12 |
+| Registro de uso de IA (aceptado y rechazado) | Clases 3, 9, 13 y 14 |
 
 - Las prácticas y el integrador son **formativos**; el criterio y la incidencia en la nota de concepto los comunica la cátedra antes de empezar.
 - No sustituyen el examen mixto de la clase 16, los recuperatorios ni el final.

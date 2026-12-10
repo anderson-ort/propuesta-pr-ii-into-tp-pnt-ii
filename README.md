@@ -1,26 +1,27 @@
-# Mesa de Ayuda Institucional — propuesta integrada PR2 + PNT2 para ORT
+# Mesa de Ayuda Institucional — propuesta integrada PR2 + Taller de Programación + PNT2 para ORT
 
 > Repositorio `propuesta-pr-ii-into-tp-pnt-ii`.
-> Propuesta para construir, como trabajo integrador progresivo, un sistema de **gestión de solicitudes de soporte institucional** y usarlo como eje conductor común de **Programación 2 (PR2)** y **Programación en Nuevas Tecnologías II (PNT2 / TP-PNT-II)**, pensado para **ORT**.
+> Propuesta para construir, como trabajo integrador progresivo, un sistema de **gestión de solicitudes de soporte institucional** y usarlo como eje conductor común de **Programación 2 (PR2)**, materia central, y de dos talleres que la aplican con una clase de desfase: **Taller de Programación** (backend) y **Programación en Nuevas Tecnologías II (PNT2 / TP-PNT-II)** (front), pensado para **ORT**.
 
 ---
 
 ## Premisa: lo que se quiere hacer
 
-**Se quiere diseñar y construir una Mesa de Ayuda Institucional para ORT**: un sistema que reciba solicitudes de soporte, las clasifique, les asigne **prioridad** y **área** responsable, controle **vencimientos de SLA**, **escale** lo vencido y **notifique** los cambios, con una capa de presentación moderna instalable. No se trata de un ejercicio aislado por materia, sino de **un solo sistema que dos materias desarrollan en paralelo** sobre **contratos compartidos**, con la misma orientación arquitectónica en backend y front.
+**Se quiere diseñar y construir una Mesa de Ayuda Institucional para ORT**: un sistema que reciba solicitudes de soporte, las clasifique, les asigne **prioridad** y **área** responsable, controle **vencimientos de SLA**, **escale** lo vencido y **notifique** los cambios, con una capa de presentación moderna instalable. No se trata de un ejercicio aislado por materia, sino de **un solo sistema que tres materias desarrollan en paralelo** sobre **contratos compartidos**, con la misma orientación arquitectónica en backend y front.
 
-En una frase: **dos materias, un dominio, un contrato compartido, una arquitectura común**.
+En una frase: **una materia central que enseña, dos talleres que construyen, un dominio y un contrato compartido**.
 
 ### Cómo se reparte el trabajo
 
-| Materia | Rol | Qué construye |
+| Materia | Rol | Qué aporta |
 |---|---|---|
-| **PR2 — Programación 2** | Backend / dominio | Núcleo de dominio con **DDD táctico**, **arquitectura hexagonal / Clean Architecture**, **TypeScript sobre Bun**, eventos de dominio versionados con **idempotencia**, outbox, resiliencia, componente de IA detrás de un puerto con alternativa funcional, **servidor MCP** como adaptador conductor, y pruebas en capas (dominio, casos de uso, contrato, arquitectura, MCP, eventos, resiliencia). Publica adaptador HTTP, adaptador de eventos por **SSE** y servidor MCP. |
-| **PNT2 — Programación en Nuevas Tecnologías II** | Front / presentación | **PWA** instalable sobre el backend de PR2: manifiesto, service worker, estrategias de caché, **cola offline con clave de idempotencia** y reintentos acotados, estados de sincronización, **eventos en vivo** por SSE con deduplicación y reconciliación, **notificaciones push** como adaptador, **cliente MCP** en el navegador con confirmación humana en tools de escritura, y pruebas de componente/contrato. |
+| **PR2 — Programación 2** | Materia central / conceptos | Patrones (Adapter, Decorator, Facade, Strategy, Observer), antipatrones y refactorización, **arquitectura hexagonal / Clean Architecture**, eventos con **idempotencia**, resiliencia y panorama de aplicaciones con IA, según `programa_programacion.md` (v03). Va siempre **una clase adelante** de los dos talleres. |
+| **Taller de Programación** | Backend / dominio | Aplica lo visto en PR2 la clase anterior: núcleo de dominio con **DDD táctico**, **TypeScript sobre Bun**, casos de uso, eventos de integración versionados, outbox, decoradores de resiliencia, componente de IA detrás de un puerto con alternativa funcional, **servidor MCP** como adaptador conductor, y pruebas en capas (dominio, casos de uso, contrato, arquitectura, MCP, eventos, resiliencia). Publica adaptador HTTP (clase 6), servidor MCP (clase 8) y adaptador de eventos por **SSE** (clase 11). |
+| **PNT2 — Programación en Nuevas Tecnologías II** | Front / presentación | Aplica lo visto en PR2 la clase anterior sobre el backend del Taller: **PWA** instalable con manifiesto, service worker y estrategias de caché, **cola offline con clave de idempotencia** y reintentos acotados, estados de sincronización, **eventos en vivo** por SSE con deduplicación y reconciliación, **cliente MCP** en el navegador con confirmación humana en tools de escritura, pruebas de componente y contrato, y **notificaciones push** como opcional. |
 
-**Paquete compartido:** `packages/contracts`, único código común (workspaces de Bun): esquemas **Zod** de DTOs, comandos, consultas, **errores con código estable** y **eventos de integración versionados** (`SolicitudCreada.v1`), más el **lenguaje ubicuo**. Un cambio de contrato rompe la compilación en ambos lados. No se duplican reglas de negocio en el cliente.
+**Paquete compartido:** `packages/contracts`, único código común entre backend y front (workspaces de Bun): esquemas **Zod** de DTOs, comandos, consultas, **errores con código estable** y **eventos de integración versionados** (`SolicitudCreada.v1`), más el **lenguaje ubicuo**. La cátedra entrega una semilla desde la clase 1. Un cambio de contrato rompe la compilación en ambos lados. No se duplican reglas de negocio en el cliente.
 
-**Cursada en paralelo:** cada materia avanza por etapas/clases acopladas; el front de PNT2 se apoya en los hitos de PR2 y, si el backend se atrasa, hay un **servidor mínimo provisto** ("Plan B", Bun + repositorio en memoria que implementa el contrato) para no bloquear el front.
+**Cursada en paralelo con desfase:** la clase N de cada taller solo aplica conceptos que PR2 ya dio hasta la clase N-1, y el front solo consume lo que el Taller ya construyó hasta su clase N-1. Si el backend se atrasa, hay un **servidor mínimo provisto** ("Plan B", Bun + repositorio en memoria que implementa el contrato) para no bloquear el front. El detalle está en `clase_hoja_de_ruta.md` de cada carpeta.
 
 ## Origen del repositorio
 
@@ -30,8 +31,11 @@ Repositorio documental: no contiene código todavía. Sus documentos son propues
 
 | Archivo | Contenido |
 |---|---|
-| [`taller_programacion.md`](taller_programacion.md) | Propuesta completa de **PR2**: lenguaje ubicuo, contextos delimitados, modelo táctico, arquitectura, estructura, servidor MCP, pruebas, herramientas, base `base-legacy`, ritmo de clase, hoja de ruta de 16 clases, evaluación y bibliografía. Título original: *"Mesa de Ayuda Institucional: proyecto integrador de Programación 2 con DDD, arquitectura hexagonal / Clean, servidor MCP y pruebas en TypeScript y Bun"*. |
-| [`programacion_nuevas_tecnologias.md`](programacion_nuevas_tecnologias.md) | Propuesta completa de **PNT2**: PWA sobre el backend de PR2, puertos/adaptadores del front, contratos compartidos, offline + idempotencia, eventos en vivo, push, cliente MCP, etapas, reglas de dependencia, verificación y bibliografía. Título original: *"PWA de Mesa de Ayuda: front instalable sobre un dominio DDD en TypeScript, con cliente MCP"*. |
+| [`programa_programacion.md`](programa_programacion.md) | Programa de **Programación 2 (PR2)**, formalización v03: materia central. Hoja de ruta de 16 clases, unidades, objetivos, evaluación, herramientas y bibliografía. Va siempre una clase adelante de los dos talleres. |
+| [`taller_de_programacion/clase_hoja_de_ruta.md`](taller_de_programacion/clase_hoja_de_ruta.md) | Hoja de ruta clase a clase del **Taller de Programación** (backend): qué clase de PR2 aplica cada clase, qué se construye, cómo se verifica y qué se posterga. |
+| [`taller_de_programacion/taller_programacion.md`](taller_de_programacion/taller_programacion.md) | Propuesta completa del **Taller de Programación**, que construye el backend aplicando lo visto en PR2 la clase anterior: lenguaje ubicuo, contextos delimitados, modelo táctico, arquitectura, estructura, servidor MCP, pruebas, herramientas, base `base-legacy`, ritmo de clase, hoja de ruta de 16 clases, evaluación y bibliografía. Título original: *"Mesa de Ayuda Institucional: proyecto integrador de Programación 2 con DDD, arquitectura hexagonal / Clean, servidor MCP y pruebas en TypeScript y Bun"*. |
+| [`taller_nuevas_tecnologias/programacion_nuevas_tecnologias.md`](taller_nuevas_tecnologias/programacion_nuevas_tecnologias.md) | Propuesta completa de **PNT2**: PWA sobre el backend del Taller de Programación, puertos/adaptadores del front, contratos compartidos, offline + idempotencia, eventos en vivo, push, cliente MCP, etapas, reglas de dependencia, verificación y bibliografía. Título original: *"PWA de Mesa de Ayuda: front instalable sobre un dominio DDD en TypeScript, con cliente MCP"*. |
+| [`taller_nuevas_tecnologias/clase_hoja_de_ruta.md`](taller_nuevas_tecnologias/clase_hoja_de_ruta.md) | Hoja de ruta clase a clase de **PNT2** (front PWA): qué clase de PR2 aplica cada clase, qué parte del backend consume, qué se construye y qué se posterga. |
 | [`README.md`](README.md) | Este archivo: premisa y resumen integrado para ORT. |
 
 ## Qué se quiere lograr en ORT
@@ -76,7 +80,7 @@ Se comunican por **eventos de integración versionados**, nunca importando el mo
 
 ### Modelo táctico (resumen)
 
-Agregado raíz **`Solicitud`** con invariantes: no se asigna ni se resuelve una solicitud cerrada; no se resuelve sin área asignada; un vencimiento escala a lo sumo una vez; el vencimiento se deriva de la prioridad vía SLA. Objetos de valor: `SolicitudId`, `Prioridad`, `Categoria`, `PlazoSLA`, `Instante`, `Email`. Eventos: `SolicitudCreada`, `SolicitudClasificada`, `SolicitudAsignada`, `SolicitudResuelta`, `SolicitudVencida`. Errores tipados con código estable: `TransicionInvalida`, `SolicitudCerrada`, `AreaRequerida`. Ver [`taller_programacion.md`](taller_programacion.md).
+Agregado raíz **`Solicitud`** con invariantes: no se asigna ni se resuelve una solicitud cerrada; no se resuelve sin área asignada; un vencimiento escala a lo sumo una vez; el vencimiento se deriva de la prioridad vía SLA. Objetos de valor: `SolicitudId`, `Prioridad`, `Categoria`, `PlazoSLA`, `Instante`, `Email`. Eventos: `SolicitudCreada`, `SolicitudClasificada`, `SolicitudAsignada`, `SolicitudResuelta`, `SolicitudVencida`. Errores tipados con código estable: `TransicionInvalida`, `SolicitudCerrada`, `AreaRequerida`. Ver [`taller_de_programacion/taller_programacion.md`](taller_de_programacion/taller_programacion.md).
 
 Estados: `Abierta → Asignada → EnCurso → Resuelta → Cerrada`, con reasignación `Asignada → Abierta`, reapertura `Resuelta → EnCurso`, y `Abierta → Cerrada`; `Cerrada` es final (se crea una nueva solicitud vinculada).
 
@@ -199,10 +203,10 @@ helpdesk/  (o raíz del repo)
 
 ## Cómo se relacionan PR2 y PNT2 (nombre del repo)
 
-- **Comparten:** `packages/contracts` y el lenguaje ubicuo; ambas materias avanzan acopladas con la misma orientación (DDD, hexagonal / Clean, TypeScript, Bun).
-- **PR2 provee:** adaptador HTTP, adaptador de eventos por SSE, servidor MCP; **PNT2 provee:** capa de presentación (PWA) y valida que los contratos alcanzan para un cliente real; sin duplicar reglas.
-- **Sincronización:** etapas de PNT2 apoyadas en hitos de PR2; **Plan B**: servidor Bun mínimo con contrato + repositorio en memoria si el backend se atrasa.
-- **Integración, no fusión:** el objetivo del repo (`propuesta-pr-ii-into-tp-pnt-ii`) es incorporar los contenidos/prácticas de PR2 en la estructura de PNT2 sobre el caso común, **manteniendo las dos materias** con fronteras claras (dominio/aplicación vs. presentación), salvo que ORT decida unificarlas formalmente.
+- **Comparten:** `packages/contracts` y el lenguaje ubicuo; los dos talleres avanzan acoplados con la misma orientación (DDD, hexagonal / Clean, TypeScript, Bun).
+- **El Taller de Programación provee:** adaptador HTTP (clase 6), servidor MCP (clase 8) y adaptador de eventos por SSE (clase 11); **PNT2 provee:** capa de presentación (PWA) y valida que los contratos alcanzan para un cliente real; sin duplicar reglas.
+- **Sincronización:** cada clase de los talleres aplica lo visto en PR2 la clase anterior, y PNT2 consume lo que el Taller construyó hasta la clase anterior; **Plan B**: servidor Bun mínimo con contrato + repositorio en memoria si el backend se atrasa.
+- **Integración, no fusión:** el objetivo del repo (`propuesta-pr-ii-into-tp-pnt-ii`) es llevar los contenidos de PR2 a la práctica de los dos talleres sobre el caso común, **manteniendo las tres materias** con roles claros: PR2 enseña los conceptos, el Taller de Programación construye dominio y aplicación, y PNT2 construye la presentación. Esto vale salvo que ORT decida unificarlas formalmente.
 
 ## Uso de IA (transversal)
 
@@ -213,7 +217,7 @@ Prácticas con IA **declaradas y verificadas**: cada sugerencia se contrasta con
 - Repositorio documental; sin código implementado todavía.
 - `README.md` (este archivo) + dos propuestas detalladas.
 - Línea base `base-legacy` (en la propuesta de PR2): `SolicitudService` God Object con tests de caracterización en verde para refactorizar con red; rama de solución de referencia por hito no visible para estudiantes.
-- Rama principal `master`; convención `clase-01`…`clase-13` y `etapa-*` propuesta.
+- Rama principal `master`; convención de etiquetas `taller-01`…`taller-16` (backend) y `pnt-01`…`pnt-16` (front), con PR2 una clase adelante; ver `clase_hoja_de_ruta.md` en cada carpeta.
 - Variante opcional **Pañol Multisede de Equipamiento** (tres fuentes de inventario heterogéneas) y módulos opcionales, a discreción de ORT/cátedra.
 
 ## Decisiones pendientes y supuestos a confirmar con ORT
@@ -246,7 +250,7 @@ Prácticas con IA **declaradas y verificadas**: cada sugerencia se contrasta con
 
 ## Bibliografía y referencias
 
-Ver secciones *Bibliografía* completas en [`taller_programacion.md`](taller_programacion.md) y [`programacion_nuevas_tecnologias.md`](programacion_nuevas_tecnologias.md). Puntos clave:
+Ver secciones *Bibliografía* completas en [`taller_de_programacion/taller_programacion.md`](taller_de_programacion/taller_programacion.md) y [`taller_nuevas_tecnologias/programacion_nuevas_tecnologias.md`](taller_nuevas_tecnologias/programacion_nuevas_tecnologias.md). Puntos clave:
 
 - **DDD / arquitectura:** Evans, *Domain-Driven Design*; Vernon, *Implementing DDD*; Khononov, *Learning DDD*; Wlaschin, *Domain Modeling Made Functional*; Cockburn, *Hexagonal Architecture*; Martin, *Clean Architecture*; Richards & Ford, *Fundamentals of Software Architecture*; Hohpe & Woolf, *Enterprise Integration Patterns*; Richardson, *Transactional outbox*.
 - **Patrones / refactoring:** Gamma et al., *Design Patterns*; Fowler, *Refactoring*.
@@ -260,6 +264,6 @@ Ver secciones *Bibliografía* completas en [`taller_programacion.md`](taller_pro
 ### Cómo usar este repositorio
 
 1. Leer este **README** para la premisa.
-2. Leer [`taller_programacion.md`](taller_programacion.md) (PR2) y [`programacion_nuevas_tecnologias.md`](programacion_nuevas_tecnologias.md) (PNT2) para el detalle.
+2. Leer [`taller_de_programacion/taller_programacion.md`](taller_de_programacion/taller_programacion.md) (PR2) y [`taller_nuevas_tecnologias/programacion_nuevas_tecnologias.md`](taller_nuevas_tecnologias/programacion_nuevas_tecnologias.md) (PNT2) para el detalle.
 3. Completar los **marcadores** de *"Decisiones pendientes y supuestos a confirmar con ORT"*.
 4. Al implementar, seguir ritmo de clase/etapa, verificar `bun test` + reglas de arquitectura, y registrar ADR + uso de IA.

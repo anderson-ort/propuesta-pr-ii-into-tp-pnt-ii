@@ -40,7 +40,7 @@ Al finalizar, el estudiante podrá:
 ### Relación con Programación 2
 
 - **Comparten:** el paquete `packages/contracts` (esquemas Zod de DTOs, errores y eventos versionados) y el lenguaje ubicuo del glosario.
-- **PR2 provee:** adaptador HTTP, adaptador de eventos por SSE (clase 10) y servidor MCP (clase 7).
+- **El backend (Taller de Programación) provee:** adaptador HTTP (clase 6), servidor MCP con Streamable HTTP (clase 8) y adaptador de eventos por SSE (clase 11).
 - **El taller provee:** la capa de presentación y la validación de que los contratos son suficientes para un cliente real.
 - **Plan B:** si el backend se atrasa, la cátedra entrega un servidor Bun mínimo que implementa el contrato con repositorio en memoria, para que el front no quede bloqueado.
 
@@ -200,17 +200,17 @@ Las pruebas unitarias y de componentes corren con `bun test` y un DOM simulado; 
 
 ### Etapas
 
-Cada etapa se apoya en un hito de PR2. Si el backend aún no está listo, se trabaja contra el servidor mínimo provisto.
+PR2 va siempre una clase adelante: la clase N del taller solo aplica conceptos que PR2 ya dio hasta la clase N-1, y consume artefactos que el Taller de Programación ya construyó hasta su clase N-1. Si el backend aún no está listo, se trabaja contra el servidor mínimo provisto. El detalle por clase está en `clase_hoja_de_ruta.md`.
 
-| Etapa | Depende de (PR2) | Se construye | Verificación | Entregable |
-|---|---|---|---|---|
-| 0. Base | Clases 1-2 | Repositorio con workspaces; glosario; formulario y lista contra HTTP | Tipos de `contracts` compilan en ambos lados | Front mínimo funcional |
-| 1. Arquitectura del front | Clases 3-4 | Puertos y adaptadores del front; raíz de composición; features por capacidad | Pruebas de componentes con dobles | Diagrama y decisión de arquitectura |
-| 2. PWA instalable | Clases 5-6 | Manifiesto, service worker, estrategias de caché | Instalación y arranque offline | PWA instalable |
-| 3. Offline e idempotencia | Clases 7-8 | Cola de salida, estados de sincronización, reintentos | Comando duplicado produce un único efecto | Evidencia de sincronización |
-| 4. Eventos en vivo | Clases 9-10 | SSE, modelo de lectura, deduplicación, reconciliación | Evento duplicado no cambia el resultado | Traza de eventos |
-| 5. Push y cliente MCP | Clases 11-12 | Web Push; consola MCP con confirmación humana | Confirmación requerida en tools de escritura | Consola funcionando |
-| 6. Cierre | Clase 13 | Revisión de diseño con IA, accesibilidad, opcionales | Reglas de dependencia del front en verde | Demo y reflexión sobre IA |
+| Etapa | Clases PNT | Aplica PR2 clases | Usa del backend (Taller) | Se construye | Verificación | Entregable |
+|---|---|---|---|---|---|---|
+| 0. Base | 1-3 | Previo, 1 y 2 | Servidor mínimo provisto | Workspace; lista y formulario; `ApiClient` como Adapter y Facade; store observable y orden por Strategy | Tests de componentes con `bun test` | Front mínimo funcional |
+| 1. Arquitectura del front | 4-7 | 3 a 6 | Servidor mínimo; HTTP real desde la clase 7 (Taller 6) | Puertos, dos adaptadores, raíz de composición, casos de uso, `contracts`, features por capacidad | Suite de contrato con dos adaptadores; reglas de dependencia | Diagrama y decisión de arquitectura |
+| 2. PWA instalable | 8-9 | 7 y 8 | HTTP real | Manifiesto, service worker, estrategias de caché; crítica del diseño acumulado | Instalación y arranque offline del shell | PWA instalable |
+| 3. Eventos y offline | 10-11 | 9 y 10 | Doble de eventos; servidor mínimo con idempotencia | Modelo de lectura por eventos; cola de salida con clave de idempotencia; deduplicación por `eventId` | Comando duplicado produce un único efecto; evento repetido no cambia el resultado | Traza de eventos y de sincronización |
+| 4. Resiliencia del cliente | 12 | 11 | SSE e `Idempotency-Key` reales (Taller 11) | Reintentos acotados con backoff; reconexión y reconciliación por cursor | Pruebas con reloj controlado | Tabla error, decisión y efecto |
+| 5. Revisión y cliente MCP | 13-14 | 12 y 13 | MCP por Streamable HTTP (Taller 8) | Revisión con IA y accesibilidad; consola MCP con confirmación humana | Confirmación requerida en tools de escritura | Consola funcionando |
+| 6. Cierre | 15-16 | 14 y 15 (reserva) | Backend completo | Integración; opcionales (push, MCP Apps, compositor visual) | Prueba de punta a punta | Demo y reflexión sobre IA |
 
 ### Ritmo de cada encuentro
 
